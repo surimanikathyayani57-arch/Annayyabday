@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surprise for Annayya</title>
+    <style>
+        body, html { margin: 0; padding: 0; height: 100%; overflow: hidden; font-family: sans-serif; background: #111; color: white; }
+        .screen { display: none; height: 100vh; width: 100vw; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+        .active { display: flex; }
+        
+        /* Buttons */
+        #yesBtn { background: #27ae60; color: white; padding: 15px 30px; border: none; border-radius: 10px; cursor: pointer; font-size: 1.2rem; transition: 0.2s; }
+        #noBtn { background: #c0392b; color: white; padding: 10px 20px; border: none; border-radius: 10px; cursor: pointer; }
+
+        /* Final Reveal */
+        #finalScreen {
+            /* Using the 'lh3' google link which is the most stable way to fetch Drive images */
+            background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), 
+                              url('https://lh3.googleusercontent.com/d/1Z7RETm8NTqUI7ud2ohuGPfKQaNHQ6kHZ');
+            background-size: cover;
+            background-position: center;
+        }
+        h1 { font-size: 3.5rem; text-transform: uppercase; animation: shake 0.5s infinite; }
+        @keyframes shake { 0% {transform: rotate(1deg)} 50% {transform: rotate(-1deg)} 100% {transform: rotate(1deg)} }
+    </style>
+</head>
+<body>
+
+    <div id="step1" class="screen active">
+        <h2 id="msg">Do you want to see the surprise?</h2>
+        <div style="display:flex; align-items:center; gap:20px;">
+            <button id="yesBtn" onclick="next()">YES</button>
+            <button id="noBtn" onclick="noClick()">No</button>
+        </div>
+    </div>
+
+    <div id="step2" class="screen">
+        <h1 id="count" style="font-size: 8rem; color: #f1c40f;">5</h1>
+        <p>Loading your surprise...</p>
+    </div>
+
+    <div id="finalScreen" class="screen">
+        <h1>Happy Birthday Annayya 🥳</h1>
+    </div>
+
+    <script>
+        let count = 0;
+        const txt = ["Pleasee", "Are you sure?", "Why so heartless?", "Come on click yes", "Just click YESS!!"];
+        function noClick() {
+            document.getElementById('msg').innerText = txt[Math.min(count, 4)];
+            document.getElementById('yesBtn').style.transform = `scale(${1 + (count * 0.5)})`;
+            document.getElementById('noBtn').style.opacity = 1 - (count * 0.2);
+            count++;
+        }
+        function next() {
+            document.getElementById('step1').classList.remove('active');
+            document.getElementById('step2').classList.add('active');
+            let time = 5;
+            let timer = setInterval(() => {
+                time--;
+                document.getElementById('count').innerText = time;
+                if(time <= 0) {
+                    clearInterval(timer);
+                    document.getElementById('step2').classList.remove('active');
+                    document.getElementById('finalScreen').classList.add('active');
+                }
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
